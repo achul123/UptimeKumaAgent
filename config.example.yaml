@@ -1,0 +1,30 @@
+# Uptime Kuma Agent Configuration
+# ================================
+# This agent pushes heartbeats to Uptime Kuma push monitors.
+#
+# Quick start with environment variables:
+#   UPTIME_KUMA_URL=https://status.example.com/api/push/YOUR_TOKEN
+#   UPTIME_KUMA_INTERVAL=60s  (optional)
+#
+# Or use this config file.
+
+# Log level: debug, info, warn, error
+log_level: info
+
+# List of monitors to push to
+monitors:
+  # Simple monitor - just push heartbeat
+  - name: "My Server"
+    push_url: "https://status.example.com/api/push/YOUR_TOKEN_HERE"
+    interval: 60s    # How often to push (default: 60s)
+    timeout: 10s     # HTTP timeout (default: 10s)
+
+  # You can add multiple monitors
+  # - name: "Database Server"
+  #   push_url: "https://status.example.com/api/push/ANOTHER_TOKEN"
+  #   interval: 30s
+  #   timeout: 5s
+
+  # - name: "Web Server"  
+  #   push_url: "https://status.example.com/api/push/THIRD_TOKEN"
+  #   interval: 120s
